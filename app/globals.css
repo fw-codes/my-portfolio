@@ -751,8 +751,9 @@ button{
 }
 
 .skills-box{
+
   height: 550 ;
-  width: 550;
+  width: 450;
 }
 
 
@@ -771,11 +772,11 @@ font-size: xx-large;
 z-index: 1000;
 display:none;
 
-padding-right: 90%;
+padding-right: 70%;
 position: fixed;
 
 top:100px;
-right: 62%;;
+right: 50%;;
 width:220px;
 
 flex-direction:column;
