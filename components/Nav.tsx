@@ -8,7 +8,6 @@ import { FaBars } from "react-icons/fa"
 export default function Nav() {
   const pathname = usePathname()
   const [menuOpen, setMenuOpen] = useState(false)
-
   const navLinks = [
     { name: "HOME", path: "/" },
     { name: "ABOUT", path: "/About" },
@@ -19,21 +18,13 @@ export default function Nav() {
 
   return (
     <nav>
-      <div
-        className="menu-icon"
-        onClick={() => setMenuOpen(!menuOpen)}
-      >
+      <div className="menu-icon" onClick={() => setMenuOpen((open) => !open)} aria-label="Toggle navigation" role="button" tabIndex={0}>
         <FaBars />
       </div>
-
       <ul className={menuOpen ? "nav-links active" : "nav-links"}>
         {navLinks.map((link) => (
           <li key={link.path}>
-            <Link
-              href={link.path}
-              className={pathname === link.path ? "active" : ""}
-              onClick={() => setMenuOpen(false)}
-            >
+            <Link href={link.path} className={pathname === link.path ? "active" : ""} onClick={() => setMenuOpen(false)}>
               {link.name}
             </Link>
           </li>

@@ -1,103 +1,126 @@
+type Project = {
+  title: string
+  tech: string
+  gif?: string
+  label: string
+  points: string[]
+  live?: string
+  github: string
+}
+
+const projects: Project[] = [
+  {
+    title: "Kumo · Local AI Desktop Companion",
+    tech: "Electron · React · TypeScript · Ollama · Qwen3",
+    label: "AI / DESKTOP APP",
+    points: [
+      "Building a desktop AI companion with a lightweight floating interface and conversational experience.",
+      "Integrated a locally running Qwen3 model through Ollama to explore private, on-device AI interactions.",
+      "Developed the application UI with React, Vite, TypeScript and Electron."
+    ],
+    github: "https://github.com/fw-codes/KUMO-Desktop-AI-Companion"
+  },
+  {
+    title: "Portfolio · Personal Developer Website",
+    tech: "Next.js · React · TypeScript · CSS",
+    gif: "/portfolio.gif",
+    label: "WEB DEVELOPMENT",
+    points: [
+      "Designed and developed a personal portfolio to present projects, technical skills, research work and experience.",
+      "Built a responsive interface with interactive sections and a visual style that reflects my interests.",
+      "Continuously updating the site as I learn and build new projects."
+    ],
+    live: "https://fw-codes.vercel.app",
+    github: "https://github.com/fw-codes/my-portfolio"
+  },
+  {
+    title: "PricePilot · Product Research Automation",
+    tech: "Python · Selenium · Pandas · OpenPyXL",
+    gif: "/auto.gif",
+    label: "PYTHON / AUTOMATION",
+    points: [
+      "Built a Python web-scraping workflow to collect product titles, prices, ratings and product URLs.",
+      "Filters sponsored listings and exports the collected results to Excel with clickable product links.",
+      "Explored browser automation and structured data extraction to make product research less repetitive."
+    ],
+    github: "https://github.com/fw-codes/PricePilot"
+  },
+  {
+    title: "Aerial Photography Drone",
+    tech: "Arduino Mega · ESP32-CAM · GPS · Bluetooth",
+    gif: "/drone.gif",
+    label: "EMBEDDED / IOT",
+    points: [
+      "Worked on an aerial photography drone integrating flight-control hardware and embedded components.",
+      "Set up ESP32-CAM live video streaming and GPS-based location tracking.",
+      "Co-authored a research paper on the project, published in IJIRT."
+    ],
+    live: "/paper.png",
+    github: "https://github.com/fw-codes/Aerial-Photography-Drone"
+  },
+  {
+    title: "BiteFusion · Food Ordering Website",
+    tech: "HTML · CSS · JavaScript",
+    gif: "/web.gif",
+    label: "WEB DEVELOPMENT",
+    points: [
+      "Designed and built a food-ordering frontend as a diploma project using core web technologies.",
+      "Implemented interactive product browsing, cart and wishlist interactions, dropdowns and coupon UI.",
+      "Focused on responsive layouts, visual details and interactive user experience."
+    ],
+    live: "https://fw-bitefusion.vercel.app/h.html",
+    github: "https://github.com/fw-codes/E-commerce-Website"
+  }
+]
+
 export default function Projects() {
-  const projects = [
-    {
-      title: "Portfolio",
-      tech: "Next.js • React • TypeScript • CSS",
-      image: "/port.png",
-      gif: "/portfolio.gif",
-      points: [
-        "Designed and developed a personal portfolio website to showcase projects, research work, technical skills, and achievements.",
-        "Designed product listings, navigation, and interactive user interface components.",
-        "Continuously maintaining and expanding the portfolio to reflect ongoing learning and development."
-      ],
-      live: "https://fw-codes.vercel.app",
-      github: "https://github.com/fw-codes/my-portfolio"
-    },
-
-    {
-      title: "E-commerce Website",
-      tech: "HTML • CSS • JavaScript",
-      image: "/website.png",
-      gif: "/web.gif",
-      points: [
-        "Responsive e-commerce website built using HTML, CSS, and JavaScript.",
-        "Designed product listings, navigation, and interactive user interface components.",
-        "Focused on clean design, responsiveness, and user experience.",
-        "Implemented modern layouts and reusable styling techniques.",
-        "Currently extending the project into a full-stack application with database integration."
-      ],
-      live: "https://fw-bitefusion.vercel.app/h.html",
-      github: "https://github.com/fw-codes/E-commerce-Website"
-    },
-
-    {
-      title: "PricePilot",
-      tech: "Python • Selenium • Pandas",
-      image: "/auto.png",
-      gif: "/auto.gif",
-      points: [
-        "Automated product search and comparison using Python and Selenium.",
-        "A web scraping workflow to collect product names, prices, ratings, and URLs from e-commerce platforms.",
-        "Reduces manual effort involved in searching and comparing products online.",
-        "Utilized web automation and data extraction techniques for efficient data collection.",
-        "Built to simplify product research and purchasing decisions."
-      ],
-      github: "https://github.com/fw-codes/PricePilot"
-    },
-
-    {
-      title: "Aerial Photography Drone",
-      tech: "Arduino • ESP32 • IoT",
-      image: "/drone.jpeg",
-      gif: "/drone.gif",
-      points: [
-        "Designed and developed an aerial photography drone for real-time aerial imaging and monitoring applications.",
-        "Integrated Arduino, flight controller, ESCs, BLDC motors, and ESP32-CAM module.",
-        "Utilized GPS-based positioning to support location tracking.",
-        "Implemented a live camera streaming system to capture and transmit aerial footage.",
-        "Published the research findings in IJIRT."
-      ],
-      live: "/paper.png",
-      github: "https://github.com/fw-codes/Aerial-Photography-Drone"
-    }
-  ]
-
   return (
     <section className="project">
-      <h1 className="project-title">
-        projects <hr />
-      </h1>
+      <div className="section-heading">
+        <div>
+          <p>SELECTED WORK · THINGS I'VE BUILT</p>
+          <h1>Projects<span style={{ color: "var(--purple)" }}>.</span></h1>
+        </div>
+      </div>
 
       <div className="project-container">
         {projects.map((project) => (
-          <div className="p-box" key={project.title}>
-            <img src={project.image} className="thumbnail" alt={project.title} />
-            <img src={project.gif} className="gif" alt={project.title} />
+          <article className="p-box" key={project.title}>
+            {project.gif ? (
+              <div className="project-visual">
+                <img
+                  src={project.gif}
+                  alt={`${project.title} preview`}
+                  style={{ objectFit: "contain", padding: "8px" }}
+                />
+                <span className="project-label">{project.label}</span>
+              </div>
+            ) : (
+              <div className="kumo-visual">
+                <div className="kumo-cloud" aria-hidden="true">☁</div>
+                <div className="kumo-caption">YOUR LOCAL AI COMPANION</div>
+                <span className="project-label">{project.label}</span>
+              </div>
+            )}
 
-            <div className="p-hid">
+            <div className="project-body">
               <h2>{project.title}</h2>
-              <br />
-
-              <b>{project.tech}</b>
-              <br />
-
+              <p className="project-tech">{project.tech}</p>
               <ul>
-                {project.points.map((point, index) => (
-                  <li key={index}>{point}</li>
-                ))}
+                {project.points.map((point) => <li key={point}>{point}</li>)}
               </ul>
-
-              {project.live && (
-                <a href={project.live}>
-                  <button className="btn">Live Site</button>
+              <div className="project-links">
+                {project.live && (
+                  <a className="btn" href={project.live} target="_blank" rel="noreferrer">
+                    {project.title.startsWith("Aerial") ? "View Paper ↗" : "Live Site ↗"}
+                  </a>
+                )}
+                <a className="btn primary" href={project.github} target="_blank" rel="noreferrer">
+                  GitHub ↗
                 </a>
-              )}
-
-              <a href={project.github}>
-                <button className="btn">Github Repo</button>
-              </a>
+              </div>
             </div>
-          </div>
+          </article>
         ))}
       </div>
     </section>
